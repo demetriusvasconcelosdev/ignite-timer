@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from "react";
-import * as domain from "../domain/cycles";
-import { useWorkspace } from "../application/useWorkspace";
+import { useWorkspace } from "./useWorkspace";
+import { browserStorage } from "../infrastructure/browserStorage";
 export function App() {
-  const { active, left, stop, tick, history, set } = useWorkspace();
+  const { active, left, stop, begin, history } = useWorkspace(browserStorage);
   return (
     <>
       <header>
@@ -23,9 +22,7 @@ export function App() {
               minutes = Number(f.get("minutes"));
             const task = String(f.get("task")).trim();
             if (!task) return;
-            const now = Date.now();
-            tick(now);
-            set([domain.start(task, minutes, now), ...history]);
+            begin(task, minutes);
           }}
         >
           <label>

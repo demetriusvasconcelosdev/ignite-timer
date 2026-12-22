@@ -15,3 +15,21 @@ The timer uses an absolute deadline and survives reloads.
 ## Verification
 
 Run `npm test` and `npm run build` with Node 24.18 or newer.
+
+<!-- fluxo -->
+## Fluxo da aplicação
+
+Informe o projeto e inicie um ciclo de 25 minutos. Ao interromper a contagem, o histórico mantém o nome, a duração planejada e o estado do ciclo.
+
+**1. Configuração do ciclo**
+
+![Configuração do ciclo](docs/fluxo/1.png)
+
+**2. Contagem em andamento**
+
+![Contagem em andamento](docs/fluxo/2.png)
+
+**3. Histórico após a interrupção**
+
+![Histórico após a interrupção](docs/fluxo/3.png)
+<!-- /fluxo -->
